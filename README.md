@@ -74,12 +74,33 @@ Luego:
 
 Como no viene de Play Store, Android Auto la oculta hasta habilitar fuentes desconocidas:
 
-1. Abrir la app **Android Auto** en el teléfono, ir al final y tocar **Versión** 10 veces.
-2. Menú ⋮ → **Configuración para desarrolladores** → activar **Fuentes desconocidas**.
-3. Conectar al auto: **UYPS** aparece en el lanzador.
+1. Abrir la configuración de **Android Auto** en el teléfono. En las versiones nuevas ya no es una app con ícono:
+   está en *Ajustes* (buscar "Android Auto"; en Xiaomi, *Ajustes → Conexión y uso compartido → Android Auto*).
+2. Ir al final y tocar **Versión** 10 veces → aceptar el cartel para activar la configuración para desarrolladores.
+3. Menú ⋮ (arriba a la derecha) → **Configuración para desarrolladores** → activar **Fuentes desconocidas**.
+4. Conectar al auto: **UYPS** aparece en el lanzador de apps de Android Auto (el botón de la cuadrícula).
 
-Para probar sin el auto: en Android Auto, menú ⋮ → *Iniciar servidor de unidad principal*, y en la PC
-`adb forward tcp:5277 tcp:5277` + `desktop-head-unit.exe` (instalar *Android Auto Desktop Head Unit Emulator* desde el SDK Manager).
+Para probar sin el auto: en Android Auto, menú ⋮ → *Iniciar servidor de la unidad principal* (tiene que quedar una
+notificación de que está en ejecución), y en la PC `adb forward tcp:5277 tcp:5277` + `desktop-head-unit.exe`
+(instalar *Android Auto Desktop Head Unit Emulator* desde el SDK Manager: `sdkmanager "extras;google;auto"`).
+Si el DHU arranca antes que el servidor, queda en "Waiting for phone…": cerrarlo y volver a abrirlo.
+
+### Si Android Auto no muestra la app
+
+Síntoma: el teléfono se conecta al auto, Android Auto funciona (Maps, Spotify, Waze), pero **UYPS** no está en el lanzador.
+
+1. **Fuentes desconocidas.** Revisar el paso 3 de arriba. Android Auto puede volver a apagar esta opción
+   cuando se actualiza o cuando se borran sus datos, y entonces esconde todas las apps que no vienen de Play Store.
+   Activarla, desconectar el cable y volver a conectarlo.
+2. **Que la app esté instalada.** Abrir UYPS una vez en el teléfono y aceptar el permiso de ubicación.
+   Con el teléfono en la PC: `adb shell pm list packages | grep radaruy` tiene que mostrar `com.radiohonda.radaruy`.
+3. **Que el servicio de Android Auto esté registrado.**
+   `adb shell cmd package query-services -a androidx.car.app.CarAppService | grep radaruy` tiene que mostrar
+   `com.radiohonda.radaruy.car.RadarCarAppService` con `enabled=true exported=true`.
+4. **Ahorro de batería (Xiaomi).** Si la app aparece pero se cierra, poner *Ajustes → Apps → UYPS → Ahorro de batería → Sin restricciones*
+   (y lo mismo para Android Auto).
+5. **Probar en el DHU** (ver arriba). Si en el DHU aparece y abre, el problema es de la configuración de Android Auto en el teléfono
+   o de la conexión con el auto, no de la app.
 
 ## Datos
 
