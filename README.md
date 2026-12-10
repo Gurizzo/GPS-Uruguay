@@ -152,6 +152,8 @@ El logo y el spinner están en `design/` como SVG. Las imágenes que usa Android
 ## Créditos y licencias de datos
 
 - Mapa, calles, radares, negocios: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
+- `app/src/main/assets/radars.geojson` y `app/src/main/assets/pois.geojson` son bases de datos derivadas de OpenStreetMap y se distribuyen bajo la [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). © colaboradores de OpenStreetMap.
+- Tipografías: [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) (Regular, Medium e Italic), © 2022 The Noto Project Authors, bajo la [SIL Open Font License 1.1](https://openfontlicense.org); glifos `.pbf` tomados de [Protomaps basemaps-assets](https://github.com/protomaps/basemaps-assets). El texto de la licencia viaja con las fuentes en `app/src/main/assets/fonts/OFL.txt`.
 - Teselas vectoriales: [Protomaps](https://protomaps.com) basemap.
 - Edificios satelitales: [Overture Maps Foundation](https://overturemaps.org) (Google Open Buildings — CC BY 4.0 / ODbL; Microsoft ML Buildings — ODbL).
 - Motor de mapa: [MapLibre Native](https://maplibre.org) · Android for Cars App Library.
